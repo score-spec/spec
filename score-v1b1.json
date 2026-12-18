@@ -295,7 +295,6 @@
         "args": {
           "description": "If specified, overrides the arguments passed to the container entrypoint.",
           "type": "array",
-          "minItems": 1,
           "items": {
             "type": "string"
           }
