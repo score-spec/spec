@@ -310,7 +310,7 @@
           }
         },
         "files": {
-          "description": "The extra files to mount into the container. Described as a map of target paths to file details. The array form is deprecated.", 
+          "description": "The extra files to mount into the container. Described as a map of target paths to file details. The array form is deprecated.",
           "oneOf": [
             {
               "type": "array",
@@ -458,6 +458,7 @@
         "command": {
           "description": "The command and arguments to execute within the container.",
           "type": "array",
+          "minItems": 1,
           "items": {
             "type": "string"
           }
