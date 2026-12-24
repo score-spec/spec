@@ -1,0 +1,10 @@
+apiVersion: score.dev/v1b1
+metadata:
+  name: requests-zero
+containers:
+  main:
+    image: my-app
+    resources:
+      requests:
+        memory: "0"
+        cpu: "0"
