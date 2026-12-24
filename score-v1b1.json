@@ -193,6 +193,23 @@
         }
       }
     },
+    "resourcesRequests": {
+      "description": "The compute and memory resource requests.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "memory": {
+          "description": "The memory request in bytes with optional unit specifier. For example 125M or 1.5Gi. A value of 0 means no reservation.",
+          "type": "string",
+          "pattern": "^(0|0\\.\\d+|[1-9]\\d*(\\.\\d+)?)(K|M|G|T|P|E|Ki|Mi|Gi|Ti|Pi|Ei)?$"
+        },
+        "cpu": {
+          "description": "The CPU request as whole or fractional CPUs. 'm' indicates milli-CPUs. For example 2 or 125m.",
+          "type": "string",
+          "pattern": "^\\d+(?:m|\\.\\d+)?$"
+        }
+      }
+    },
     "containerFile": {
       "description": "The details of a file to mount in the container. One of 'source', 'content', or 'binaryContent' must be provided.",
       "type": "object",
@@ -418,7 +435,7 @@
             },
             "requests": {
               "description": "The minimal resources required for the container.",
-              "$ref": "#/$defs/resourcesLimits"
+              "$ref": "#/$defs/resourcesRequests"
             }
           }
         },
