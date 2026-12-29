@@ -382,7 +382,7 @@
           ]
         },
         "before": {
-          "description": "Containers which should be started before this container.",
+          "description": "This container must start before each container named in this map.",
           "type": "object",
           "propertyNames": {
             "minLength": 2,
@@ -395,7 +395,7 @@
             "additionalProperties": false,
             "properties": {
               "ready": {
-                "description": "The status of the container before the next container is started.",
+                "description": "The condition the container declaring 'before' must satisfy before the named container can start.",
                 "title": "Ready",
                 "type": "string",
                 "enum": [

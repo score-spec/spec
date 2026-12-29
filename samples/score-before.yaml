@@ -1,0 +1,13 @@
+apiVersion: score.dev/v1b1
+metadata:
+  name: migration-example
+containers:
+  migrate:
+    image: busybox:1.37
+    # Simulate a database migration that must complete successfully before app starts.
+    command: ["echo", "Running database migrations"]
+    before:
+      app:
+        ready: complete
+  app:
+    image: nginx:alpine
