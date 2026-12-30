@@ -395,7 +395,7 @@
             "additionalProperties": false,
             "properties": {
               "ready": {
-                "description": "The condition the container declaring 'before' must satisfy before the named container can start.",
+                "description": "The condition the container declaring 'before' must satisfy before the named container can start. 'complete' requires the declaring container to exit successfully.",
                 "title": "Ready",
                 "type": "string",
                 "enum": [
